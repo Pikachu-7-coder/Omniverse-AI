@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 95 720 720" width="1000" height="1000">
+  <defs>
+    <linearGradient id="outerRing" x1="0.05" y1="0.05" x2="0.95" y2="0.95">
+      <stop offset="0%" stop-color="#1E55FF"/>
+      <stop offset="38%" stop-color="#00D4F5"/>
+      <stop offset="70%" stop-color="#5046E5"/>
+      <stop offset="100%" stop-color="#9B2FE0"/>
+    </linearGradient>
+    <linearGradient id="cyanEllipse" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="45%" stop-color="#1FB6FF"/>
+      <stop offset="100%" stop-color="#00E0F5"/>
+    </linearGradient>
+    <linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2357F5"/>
+      <stop offset="50%" stop-color="#1E8CE8"/>
+      <stop offset="100%" stop-color="#7C35E8"/>
+    </linearGradient>
+    <linearGradient id="innerArc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#35D7FF"/>
+      <stop offset="50%" stop-color="#3A82F6"/>
+      <stop offset="100%" stop-color="#8B3CE8"/>
+    </linearGradient>
+    <linearGradient id="ribbonFront" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A2CD7"/>
+      <stop offset="22%" stop-color="#5B57E8"/>
+      <stop offset="48%" stop-color="#36AFF5"/>
+      <stop offset="72%" stop-color="#18E1F5"/>
+      <stop offset="100%" stop-color="#15E9F8"/>
+    </linearGradient>
+    <linearGradient id="ribbonBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C5CED"/>
+      <stop offset="28%" stop-color="#3B7FEF"/>
+      <stop offset="55%" stop-color="#5B5BE8"/>
+      <stop offset="78%" stop-color="#2A80E0"/>
+      <stop offset="100%" stop-color="#7A37D8"/>
+    </linearGradient>
+    <linearGradient id="ribbonLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C5CED"/>
+      <stop offset="35%" stop-color="#2563EB"/>
+      <stop offset="68%" stop-color="#6A36DB"/>
+      <stop offset="100%" stop-color="#8A2CD7"/>
+    </linearGradient>
+    <linearGradient id="ribbonRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15E9F8"/>
+      <stop offset="32%" stop-color="#18C9F2"/>
+      <stop offset="68%" stop-color="#573DD8"/>
+      <stop offset="100%" stop-color="#7A37D8"/>
+    </linearGradient>
+    <linearGradient id="ribbonShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#641FD4" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9EEBFF" stop-opacity="0.10"/>
+      <stop offset="32%" stop-color="#DFFBFF" stop-opacity="0.80"/>
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#9EEBFF" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1B6BFF"/>
+      <stop offset="45%" stop-color="#0EA5F5"/>
+      <stop offset="85%" stop-color="#00DDF5"/>
+      <stop offset="100%" stop-color="#3CE9FF"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow">
+      <stop offset="0%" stop-color="#7CF4FF" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#2AD8FF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#2AD8FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ribbonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#0F0F0F"/>
+
+  <g transform="translate(0 20)">
+  <!-- Ambient aura -->
+  <circle cx="500" cy="425" r="285" fill="#1A4BD8" opacity="0.08" filter="url(#ribbonGlow)"/>
+
+  <!-- Sphere wireframe -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="500" cy="425" r="304" stroke="url(#outerRing)" stroke-width="12" opacity="0.95"/>
+    <ellipse cx="500" cy="425" rx="168" ry="304" stroke="url(#cyanEllipse)" stroke-width="10" filter="url(#softGlow)"/>
+    <ellipse cx="500" cy="425" rx="304" ry="168" stroke="url(#innerArc)" stroke-width="7" opacity="0.55"/>
+    <g stroke="url(#petalGrad)" stroke-width="9" opacity="0.88">
+      <path d="M 332 425 C 150 220, 310 90, 500 257" transform="rotate(0 500 425)"/>
+      <path d="M 332 425 C 150 220, 310 90, 500 257" transform="rotate(90 500 425)"/>
+      <path d="M 332 425 C 150 220, 310 90, 500 257" transform="rotate(180 500 425)"/>
+      <path d="M 332 425 C 150 220, 310 90, 500 257" transform="rotate(270 500 425)"/>
+    </g>
+    <g stroke="url(#innerArc)" stroke-width="6" opacity="0.90">
+      <path d="M 332 425 Q 402 348, 500 257" transform="rotate(0 500 425)"/>
+      <path d="M 332 425 Q 402 348, 500 257" transform="rotate(90 500 425)"/>
+      <path d="M 332 425 Q 402 348, 500 257" transform="rotate(180 500 425)"/>
+      <path d="M 332 425 Q 402 348, 500 257" transform="rotate(270 500 425)"/>
+    </g>
+  </g>
+
+  <!-- Infinity ribbon: back strand and outer loop arcs -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 275 305 C 390 305, 610 545, 725 545" stroke="url(#ribbonBack)" stroke-width="66"/>
+    <path d="M 275 305 C 200 292, 200 558, 275 545" stroke="url(#ribbonLeft)" stroke-width="66"/>
+    <path d="M 725 305 C 800 292, 800 558, 725 545" stroke="url(#ribbonRight)" stroke-width="66"/>
+    <path d="M 283 288 C 392 288, 610 528, 718 528" stroke="#BCEEFF" stroke-width="4" opacity="0.32"/>
+  </g>
+
+  <!-- Front strand crossing over the center -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 427 477 L 573 373" stroke="#0F0F0F" stroke-width="74" opacity="0.45"/>
+    <path d="M 275 545 C 390 545, 610 305, 725 305" stroke="url(#ribbonFront)" stroke-width="66"/>
+    <path d="M 283 562 C 392 562, 610 322, 718 322" stroke="url(#highlight)" stroke-width="5"/>
+  </g>
+
+  <!-- Cardinal glowing nodes -->
+  <g>
+    <circle cx="500" cy="257" r="40.8" fill="url(#nodeGlow)"/>
+    <circle cx="500" cy="257" r="17" fill="#0F0F0F" opacity="0.75"/>
+    <circle cx="500" cy="257" r="14.3" fill="#3DE6FF"/>
+    <circle cx="500" cy="257" r="9.2" fill="#E4FDFF"/>
+    <circle cx="500" cy="593" r="40.8" fill="url(#nodeGlow)"/>
+    <circle cx="500" cy="593" r="17" fill="#0F0F0F" opacity="0.75"/>
+    <circle cx="500" cy="593" r="14.3" fill="#3DE6FF"/>
+    <circle cx="500" cy="593" r="9.2" fill="#E4FDFF"/>
+    <circle cx="332" cy="425" r="40.8" fill="url(#nodeGlow)"/>
+    <circle cx="332" cy="425" r="17" fill="#0F0F0F" opacity="0.75"/>
+    <circle cx="332" cy="425" r="14.3" fill="#3DE6FF"/>
+    <circle cx="332" cy="425" r="9.2" fill="#E4FDFF"/>
+    <circle cx="668" cy="425" r="40.8" fill="url(#nodeGlow)"/>
+    <circle cx="668" cy="425" r="17" fill="#0F0F0F" opacity="0.75"/>
+    <circle cx="668" cy="425" r="14.3" fill="#3DE6FF"/>
+    <circle cx="668" cy="425" r="9.2" fill="#E4FDFF"/>
+  </g>
+
+  <!-- Small light points on the ribbon -->
+  <g>
+    <circle cx="385" cy="494.1532981639952" r="24.2" fill="url(#nodeGlow)" opacity="0.65"/>
+    <circle cx="385" cy="494.1532981639952" r="9.3" fill="#7CF2FF"/>
+    <circle cx="385" cy="494.1532981639952" r="6.1" fill="#E9FEFF"/>
+    <circle cx="615" cy="337.84670183600474" r="24.2" fill="url(#nodeGlow)" opacity="0.65"/>
+    <circle cx="615" cy="337.84670183600474" r="9.3" fill="#7CF2FF"/>
+    <circle cx="615" cy="337.84670183600474" r="6.1" fill="#E9FEFF"/>
+    <circle cx="385" cy="337.84670183600474" r="24.2" fill="url(#nodeGlow)" opacity="0.65"/>
+    <circle cx="385" cy="337.84670183600474" r="9.3" fill="#7CF2FF"/>
+    <circle cx="385" cy="337.84670183600474" r="6.1" fill="#E9FEFF"/>
+    <circle cx="615" cy="494.15329816399515" r="24.2" fill="url(#nodeGlow)" opacity="0.65"/>
+    <circle cx="615" cy="494.15329816399515" r="9.3" fill="#7CF2FF"/>
+    <circle cx="615" cy="494.15329816399515" r="6.1" fill="#E9FEFF"/>
+  </g>
+  </g>
+
+  <!-- Wordmark -->
+  
+</svg>

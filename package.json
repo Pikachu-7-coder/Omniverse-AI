@@ -1,0 +1,98 @@
+{
+  "name": "omniverse-ai",
+  "productName": "Omniverse AI",
+  "version": "1.0.0",
+  "description": "Desktop multi-model AI router with encrypted key vault, seamless failover, chat dashboard, CLI, OpenAI-compatible API and MCP server.",
+  "main": "src/electron-main.cjs",
+  "author": "Omniverse AI",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "bundle": "node scripts/bundle-backend.mjs",
+    "cli": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
+    "serve": "tsx src/main.ts --no-open",
+    "desktop": "tsx src/main.ts --desktop",
+    "electron": "electron src/electron-main.cjs",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\create-desktop-shortcut.ps1",
+    "package": "npm run bundle && electron-builder --win nsis --x64",
+    "portable": "npm run bundle && electron-builder --win portable --x64",
+    "test": "tsx tests/router.test.ts",
+    "stress": "tsx tests/stress.test.ts",
+    "stress:advanced": "tsx tests/stress-advanced.test.ts",
+    "gateway-test": "tsx tests/gateway.test.ts",
+    "test:all": "npm run test && npm run stress && npm run stress:advanced && npm run gateway-test",
+    "keygen": "tsx src/cli.ts keygen",
+    "vkeys": "tsx src/cli.ts vkeys",
+    "doctor": "tsx src/cli.ts doctor",
+    "setup": "tsx src/cli.ts setup"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "optionalDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.omniverse.ai.router",
+    "productName": "Omniverse AI",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "data/**/*",
+      "dist/omniverse-server.cjs",
+      "package.json",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "data",
+        "to": "data"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Omniverse-AI-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Omniverse AI"
+    },
+    "portable": {
+      "artifactName": "Omniverse-AI-Portable-${version}.${ext}"
+    }
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "allowScripts": {
+    "electron@36.9.5": true,
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
